@@ -33,7 +33,7 @@ def load_jsonl_data(jsonl_path: Path, keep_fields=None, compare_by: str = 'id') 
     return data
 
 def find_differences(csv_data: Dict[str, dict], 
-                    jsonl_data: Dict[str, dict]) -> Tuple[Set[str], Set[str], Set[str]]:
+                    jsonl_data: Dict[str, dict]) -> Tuple[Set[str], Set[str]]:
     """
     Find records that differ between CSV and JSONL data.
     
@@ -42,7 +42,7 @@ def find_differences(csv_data: Dict[str, dict],
         jsonl_data: Dictionary of JSONL records keyed by id
         
     Returns:
-        Tuple of (csv_only_ids, jsonl_only_ids, different_ids)
+        Tuple of (csv_only_ids, jsonl_only_ids)
     """
     csv_ids = set(csv_data.keys())
     jsonl_ids = set(jsonl_data.keys())
@@ -61,8 +61,8 @@ def find_differences(csv_data: Dict[str, dict],
 @click.option('--compare-by', '-c',
               default='id',
               help='Field to compare by.')
-def main(old_path: Path, new_path: Path, compare_by: str, log_level: str):
-    """Compare records between CSV and JSONL files."""
+def main(old_path: Path, new_path: Path, compare_by: str):
+    """Write the records whose comparison key occurs in only one of the two JSONL files."""
     old_data = load_jsonl_data(old_path, compare_by=compare_by)
     new_data = load_jsonl_data(new_path, compare_by=compare_by)
     
