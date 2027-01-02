@@ -5,7 +5,7 @@ from datetime import timedelta
 import requests_cache
 
 
-CONFIG_PATH = (os.environ.get("XDG_CONFIG_HOME") or (Path.home() / ".config")) / "data-vault" / "config.json"
+CONFIG_PATH = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "data-vault" / "config.json"
 
 def load_config():
     """Load configuration from config file."""
